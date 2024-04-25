@@ -1,0 +1,54 @@
+.p-menubar-start {
+    width: 33.3333% !important;
+}
+
+.p-menubar-end {
+    width: 33.333333% !important;
+    text-align: right;
+}
+
+.p-menubar-button {
+    margin: 0 auto;
+    width: 33.333333% !important;
+}
+
+.p-menubar-root-list {
+    width: 33.333333% !important;
+    place-content: center;
+}
+
+.p-menuitem-text {
+    white-space: nowrap;
+}
+
+.job-item-menu {
+    height: 80px;
+    border-radius: 3px;
+    box-shadow: 2px 2px 2px 2px rgb(0 0 0 / 10%);
+}
+
+.job-item-menu-red {
+    border: 2px solid #4d1c1c26;
+    background-color: #f12323;
+}
+
+.job-item-menu-green {
+    border: 2px solid #1c4d1c26;
+    background-color: #23f123;
+}
+
+.job-item-menu-yellow {
+    border: 2px solid #4d4d1c26;
+    background-color: #f1f123;
+}
+
+.job-item-menu-gray {
+    border: 2px solid #4d4d4d26;
+    background-color: #f1f1f1;
+}
+
+.job-item-menu-title {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}

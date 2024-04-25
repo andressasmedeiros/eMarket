@@ -1,0 +1,11 @@
+{
+  "email": "Email",
+  "email.invalid": "Email in invalid format",
+  "email.required": "Email is required",
+  "language": "Language",
+  "login": "Login",
+  "login.required": "Login required?",
+  "logout": "Logout",
+  "password": "Password",
+  "password.required": "Password is required"
+}

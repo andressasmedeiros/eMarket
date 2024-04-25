@@ -1,0 +1,10 @@
+{
+  "email": "E-mail",
+  "email.invalid": "E-mail em formato inválido",
+  "email.required": "E-mail é obrigatório",
+  "language": "Idioma",
+  "login": "Login",
+  "logout": "Sair",
+  "password": "Senha",
+  "password.required": "Senha é obrigatória"
+}

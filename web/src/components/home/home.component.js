@@ -1,6 +1,6 @@
 import Navbar from "../navbar/navbar.component";
 import {useEffect} from "react";
-import {Group, Image, Layer, Stage} from "react-konva";
+import {Group, Image, Layer, Line, Stage} from "react-konva";
 import useHomeHook from "./home.hook";
 import "./home.css";
 import {Menu} from "primereact/menu";
@@ -11,6 +11,9 @@ function Home(props) {
         fetchObjects,
         stageWidth,
         stageHeight,
+        gridWidth,
+        gridHeight,
+        cellSize,
         stageContainerRef,
         itemsMenuModel,
         getGeneratedGrid,
@@ -19,14 +22,25 @@ function Home(props) {
         addItemToCanva,
         moveSelectedItem,
         hideSelectedItem,
-        unselectItem
+        unselectItem,
+        linesPosition,
+        lineBorderDistance,
+        lineStrokeWidth,
+        highlightDragBorder,
+        normalizeDragBorder,
+        boundLineDraggingToAxis,
+        startVisualizationLine,
+        drawVisualizationLine,
+        resizeGrid,
+        visualizationLineDashSize,
+        visualizationLineDashSpace
     } = useHomeHook(props);
 
     useEffect(() => {
         fetchObjects();
         setupStageSize();
         document.addEventListener('keydown', () => unselectItem());
-    }, [selectedItem]); // eslint-disable-line
+    }, [selectedItem, gridWidth, gridHeight]); // eslint-disable-line
 
     return (
         <div>
@@ -72,6 +86,50 @@ function Home(props) {
                                     onContextMenu={e => e.evt.preventDefault()}
                                     image={selectedItem.image}
                                 />}
+                            </Group>
+
+                            <Group>
+                                <Line name={'right'}
+                                      x={gridWidth * cellSize + lineBorderDistance * 2 + lineStrokeWidth}
+                                      y={lineBorderDistance}
+                                      points={[
+                                          0,
+                                          visualizationLineDashSpace / 2,
+                                          0,
+                                          gridHeight * cellSize + lineStrokeWidth
+                                      ]}
+                                      onMouseOver={e => highlightDragBorder(e, 'col-resize')}
+                                      onMouseLeave={normalizeDragBorder}
+                                      stroke="black"
+                                      strokeWidth={lineStrokeWidth}
+                                      dash={[visualizationLineDashSize, visualizationLineDashSpace]}
+                                      lineCap={'round'}
+                                      draggable
+                                      onDragStart={e => startVisualizationLine(e, true)}
+                                      onDragMove={e => drawVisualizationLine(e, true)}
+                                      onDragEnd={e => resizeGrid(e, true)}
+                                      dragBoundFunc={(pos) => boundLineDraggingToAxis(pos, true)}/>
+
+                                <Line name={'bottom'}
+                                      x={lineBorderDistance}
+                                      y={gridHeight * cellSize + lineBorderDistance * 2 + lineStrokeWidth}
+                                      points={[
+                                          visualizationLineDashSpace / 2,
+                                          0,
+                                          gridWidth * cellSize + lineStrokeWidth,
+                                          0
+                                      ]}
+                                      onMouseOver={e => highlightDragBorder(e, 'row-resize')}
+                                      onMouseLeave={normalizeDragBorder}
+                                      stroke="black"
+                                      strokeWidth={lineStrokeWidth}
+                                      dash={[visualizationLineDashSize, visualizationLineDashSpace]}
+                                      lineCap={'round'}
+                                      draggable
+                                      onDragStart={e => startVisualizationLine(e, false)}
+                                      onDragMove={e => drawVisualizationLine(e, false)}
+                                      onDragEnd={e => resizeGrid(e, false)}
+                                      dragBoundFunc={(pos) => boundLineDraggingToAxis(pos, false)}/>
                             </Group>
                         </Layer>
                     </Stage>
